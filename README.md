@@ -1,22 +1,24 @@
-# Проклятие души / Soul Graves
-Мод zxterProxy для Better Than Adventure! 8.0.1. Модель надгробия и текстура — zxterProxy. https://x.com/zxterProxy
+# Soul Graves 1.0.0
 
-## Установка
-Положите один и тот же JAR в папку mods выделенного сервера и каждого клиента. Для одиночной игры достаточно клиента. Требуются Java 17 и Babric Loader 0.18.4-bta.11. Можно играть с Better With Aether 1.1.1.
+**Not even death can take away your right to private property.**
 
-## Надгробье
+A small mod for Better Than Adventure! that introduces gravestones to preserve your items after death. Instead of losing everything you've worked for, you now have the wonderful opportunity to visit your own grave.
 
-На верстаке положите один камень в середину верхнего ряда и три камня в ряд под ним. Получится декоративный блок с моделью zxterProxy. В креативном инвентаре «Надгробье» находится среди каменных блоков. В режиме креатива ЛКМ разбивает также могилу любого игрока; содержимое активной могилы выпадает на месте. Декор можно поставить и добыть; у декора нет инвентаря. Идентификатор блока — soulgraves:block/gravestone.
+## Features
+1) Gravestones that preserve the deceased player's inventory.
+2) A red cross on the map marking the location of your embarrassing demise.
+3) A curse used to interact with gravestones.
+4) Decorative gravestones for enthusiasts of gloomy architecture.
+5) Multiplayer support. Suffer together with your friends!
 
-## Как играть
-После смерти на месте гибели появляется надгробие. Если точка занята, мод ищет ближайшую свободную высоту в той же колонне. После возрождения игрок получает в руку именной лист «Проклятие души» с измерением и координатами. Для красной метки в виде X держите лист в инвентаре и откройте обычную карту того же измерения. Если могила за границей карты, метка прижимается к краю.
+## A Note from the Author
 
-После успешного ПКМ по своей могиле игрок получает вещи с сохранённой прочностью и именами. Могила, проклятие и метка исчезают. Броня и аксессуары возвращаются в прежние свободные слоты. Предметы в занятых слотах остаются у игрока. Если рюкзак переполнен, освободите место и нажмите ПКМ ещё раз. Открыть могилу можно даже после утраты листа. При следующей смерти содержимое предыдущей могилы теряется навсегда. Только могила, опустевшая из-за повторной смерти, остаётся памятником. Уже пустые памятники из 0.1.0 сохраняются. Серверное правило keepInventory имеет приоритет.
+I would like to sincerely apologize to all programmers who have mastered the ancient Elven language and learned to perform magic through code.
 
-## Файлы и удаление
-Конфиг — config/soulgraves.properties. Если сетевой ID конфликтует с другим модом, задайте одинаковое значение entityNetworkId на сервере и клиентах, затем перезапустите игру. Данные могил находятся в soulgraves-data рядом с папкой mods. Содержимое хранится отдельно по миру и владельцу. Для переноса используйте прежнее относительное имя папки мира и перенесите soulgraves-data вместе с миром.
+I am an artist who has invaded your sacred territory through vibe coding. However, in my defense, I have PERSONALLY drawn an entire gravestone. Please appreciate my contribution to humanity.
 
-Перед удалением можно забрать вещи из активных могил. Могилы игроков хранятся вне чанков. Поставленный вручную декор сохраняется как обычный модовый блок. Чтобы сохранить оформление, оставьте мод установленным. Параметр decorBlockId (по умолчанию 3921) должен совпадать у всех участников. Оставшийся именной лист по-прежнему является игровой бумагой. Чтобы снова получить доступ к активным могилам, верните мод и его папку данных.
+**Author:** [zxterProxy](https://x.com/zxterProxy)
 
-## Сборка
-Нужен JDK 17 или новее. В Windows запустите gradlew.bat build, в Linux — ./gradlew build. Готовый JAR появится в build/libs/. Gradle скачивает API клиента и сервера, Loader и Mixin и проверяет SHA-256. Игровые JAR не входят в дистрибутив. Исходная модель Blockbench находится в art/.
+P.S. *Die in comfort.*
+
+P.S.S. The mod code was entirely created by AI, and unfortunately, I can’t even imagine what might go wrong, so please test with caution and let me know about any errors you encounter in the game. I have a good friend who’s a programmer; if needed, he’ll help me figure out things I can’t handle on my own.
