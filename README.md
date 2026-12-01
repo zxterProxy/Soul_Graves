@@ -19,6 +19,6 @@ I am an artist who has invaded your sacred territory through vibe coding. Howeve
 
 **Author:** [zxterProxy](https://x.com/zxterProxy)
 
-*Die in comfort.*
+P.S. *Die in comfort.*
 
-P.S. The mod code was entirely created by AI, and unfortunately, I can’t even imagine what might go wrong, so please test with caution and let me know about any errors you encounter in the game. I have a good friend who’s a programmer; if needed, he’ll help me figure out things I can’t handle on my own.
+P.S.S. The mod code was entirely created by AI, and unfortunately, I can’t even imagine what might go wrong, so please test with caution and let me know about any errors you encounter in the game. I have a good friend who’s a programmer; if needed, he’ll help me figure out things I can’t handle on my own.
