@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.zxter.soulgraves.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "DeathMixin",
+    "WorldMixin",
+    "ChunkMixin",
+    "DecorBlocksMixin",
+    "DecorRecipeMixin",
+    "CreativeMenuMixin"
+  ],
+  "client": [
+    "RendererMixin",
+    "MapMixin",
+    "DecorModelMixin",
+    "CurseIconMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

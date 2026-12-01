@@ -1,0 +1,219 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "stone": "soulgraves:block/gravestone",
+    "overlay": "#stone",
+    "particle_north": "#stone",
+    "particle_east": "#stone",
+    "particle_south": "#stone",
+    "particle_west": "#stone",
+    "particle_up": "#stone",
+    "particle_down": "#stone"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        5
+      ],
+      "to": [
+        14,
+        3,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stone",
+          "uv": [
+            10.0,
+            0.0,
+            16.0,
+            1.5
+          ]
+        },
+        "east": {
+          "texture": "#stone",
+          "uv": [
+            7.0,
+            10.5,
+            10.0,
+            12.0
+          ]
+        },
+        "south": {
+          "texture": "#stone",
+          "uv": [
+            16.0,
+            0.0,
+            10.0,
+            1.5
+          ]
+        },
+        "west": {
+          "texture": "#stone",
+          "uv": [
+            10.0,
+            10.5,
+            13.0,
+            12.0
+          ]
+        },
+        "up": {
+          "texture": "#stone",
+          "uv": [
+            0.0,
+            5.5,
+            6.0,
+            8.5
+          ]
+        },
+        "down": {
+          "texture": "#stone",
+          "uv": [
+            6.0,
+            5.5,
+            12.0,
+            8.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        3,
+        6
+      ],
+      "to": [
+        13,
+        14,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stone",
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            5.5
+          ]
+        },
+        "east": {
+          "texture": "#stone",
+          "uv": [
+            0.0,
+            8.5,
+            2.0,
+            14.0
+          ]
+        },
+        "south": {
+          "texture": "#stone",
+          "uv": [
+            5.0,
+            0.0,
+            10.0,
+            5.5
+          ]
+        },
+        "west": {
+          "texture": "#stone",
+          "uv": [
+            2.0,
+            8.5,
+            0.0,
+            14.0
+          ]
+        },
+        "up": {
+          "texture": "#stone",
+          "uv": [
+            4.0,
+            8.5,
+            9.0,
+            10.5
+          ]
+        },
+        "down": {
+          "texture": "#stone",
+          "uv": [
+            9.0,
+            8.5,
+            14.0,
+            10.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        14,
+        6
+      ],
+      "to": [
+        11,
+        16,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stone",
+          "uv": [
+            12.0,
+            5.0,
+            15.0,
+            6.0
+          ]
+        },
+        "east": {
+          "texture": "#stone",
+          "uv": [
+            7.0,
+            12.0,
+            9.0,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#stone",
+          "uv": [
+            12.0,
+            6.0,
+            15.0,
+            7.0
+          ]
+        },
+        "west": {
+          "texture": "#stone",
+          "uv": [
+            12.0,
+            7.0,
+            14.0,
+            8.0
+          ]
+        },
+        "up": {
+          "texture": "#stone",
+          "uv": [
+            10.0,
+            3.0,
+            13.0,
+            5.0
+          ]
+        },
+        "down": {
+          "texture": "#stone",
+          "uv": [
+            4.0,
+            10.5,
+            7.0,
+            12.5
+          ]
+        }
+      }
+    }
+  ]
+}
