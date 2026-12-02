@@ -1,5 +1,5 @@
 # Проклятие души / Soul Graves
-Мод zxterProxy для Better Than Adventure! 8.0.1. Модель надгробия и текстура — zxterProxy. https://x.com/zxterProxy
+Мод zxterProxy для Better Than Adventure! 8.0.1. 
 
 ## Установка
 Положите один и тот же JAR в папку mods выделенного сервера и каждого клиента. Для одиночной игры достаточно клиента. Требуются Java 17 и Babric Loader 0.18.4-bta.11. Можно играть с Better With Aether 1.1.1.
