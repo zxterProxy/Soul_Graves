@@ -5,7 +5,19 @@ import net.minecraft.core.item.*;
 import java.util.UUID;
 
 public final class Curse {
+    public static final String NAME = "Soul Curse";
     public static final String KEY = "soulgraves:grave";
+    // A distinct metadata value survives BTA's recipe sync and distinguishes the unbound recipe output.
+    private static final int UNBOUND_META = 2084;
+    public static ItemStack unboundStack() {
+        return new ItemStack(Items.PAPER, 1, UNBOUND_META);
+    }
+    public static boolean unbound(ItemStack stack) {
+        return stack != null && stack.getItem() == Items.PAPER && stack.getMetadata() == UNBOUND_META;
+    }
+    public static boolean isCurse(ItemStack stack) {
+        return unbound(stack) || marked(stack);
+    }
     public static boolean marked(ItemStack stack) {
         return stack != null && stack.getData().containsKey(KEY) && stack.getItem() == Items.PAPER;
     }
@@ -15,36 +27,53 @@ public final class Curse {
     static void update(Player p, Site site, GraveStore store) throws java.io.IOException {
         boolean found = false;
         int free = -1;
+        int spare = -1;
         var inv = p.inventory;
         for (int i = 0; i < inv.mainInventory.length; i++) {
             ItemStack stack = inv.mainInventory[i];
+            if (unbound(stack) && (spare < 0 || stack.stackSize == 1)) spare = i;
             if (marked(stack)) {
                 if (!found && site != null && owned(stack, Owner.of(p)) && site.id().toString().equals(stack.getData().getString(KEY))) {
                     found = true;
-                    updateMaps(p, stack, site);
+                    boolean migrated = !stack.getData().containsKey("y") || !NAME.equals(stack.getCustomName());
+                    if (migrated) {
+                        stack.getData().putInt("y", site.y());
+                        stack.setCustomName(NAME);
+                    }
+                    updateMaps(p, stack, site, migrated);
                 } else inv.setItem(i, null);
             }
             if (inv.mainInventory[i] == null) free = i;
         }
-        if (found || site == null || store.get(Owner.of(p)).issued()) return;
+        if (found || site == null) return;
+        boolean replacing = store.get(Owner.of(p)).issued();
+        if (replacing && spare < 0) return;
         ItemStack curse = new ItemStack(Items.PAPER);
         var tag = curse.getData();
         tag.putString(KEY, site.id().toString());
         tag.putString("graveOwner", Owner.of(p).toString());
         tag.putInt("dimension", site.dimension());
         tag.putInt("x", site.x()); tag.putInt("z", site.z());
-        var dimension = net.minecraft.core.world.Dimension.getDimensionList().get(site.dimension());
-        String name = dimension == null ? Integer.toString(site.dimension()) : dimension.getTranslatedName();
-        curse.setCustomName("Проклятие души · " + name + " · " + site.x() + ", " + site.y() + ", " + site.z());
+        tag.putInt("y", site.y());
+        curse.setCustomName(NAME);
+        updateMaps(p, curse, site, false);
+        if (replacing) {
+            ItemStack blanks = inv.getItem(spare);
+            if (blanks.stackSize == 1) inv.setItem(spare, curse);
+            else if (free >= 0) {
+                inv.removeItem(spare, 1);
+                inv.setItem(free, curse);
+            }
+            return;
+        }
         int hand = inv.getCurrentSlot();
         if (inv.getItem(hand) != null && free < 0) return;
-        updateMaps(p, curse, site);
         store.markIssued(Owner.of(p));
         if (inv.getItem(hand) != null) inv.setItem(free, inv.getItem(hand));
         inv.setItem(hand, curse);
     }
 
-    private static void updateMaps(Player p, ItemStack curse, Site site) {
+    private static void updateMaps(Player p, ItemStack curse, Site site, boolean forceSync) {
         var markers = new com.mojang.nbt.tags.CompoundTag();
         for (int i = 0; i < p.inventory.getContainerSize(); i++) {
             var stack = p.inventory.getItem(i);
@@ -59,7 +88,7 @@ public final class Curse {
             markers.putInt("map_" + stack.getMetadata() + "_scale_" + map.scale, pixel);
         }
         // The server knows the real center even for maps created far away from world spawn.
-        if (!markers.equals(curse.getData().getCompound("graveMapPixels"))) {
+        if (forceSync || !markers.equals(curse.getData().getCompound("graveMapPixels"))) {
             curse.getData().putCompound("graveMapPixels", markers);
             // BTA compares id, count and metadata when synchronizing inventory slots.
             curse.setMetadata(curse.getMetadata() == 0 ? 1 : 0);

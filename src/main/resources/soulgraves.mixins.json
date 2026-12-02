@@ -15,7 +15,10 @@
     "RendererMixin",
     "MapMixin",
     "DecorModelMixin",
-    "CurseIconMixin"
+    "CurseIconMixin",
+    "CurseTooltipMixin",
+    "CurseNameMixin",
+    "GraveLanguageMixin"
   ],
   "injectors": {
     "defaultRequire": 1

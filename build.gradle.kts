@@ -9,7 +9,7 @@ import java.security.MessageDigest
 plugins { java }
 
 group = "dev.zxter"
-version = "1.0.0-bta8.0.1"
+version = "1.0.8-bta8.0.1"
 
 val downloads = mapOf(
     "client" to Pair("https://downloads.betterthanadventure.net/bta-client/release/v8.0.1/client.jar",

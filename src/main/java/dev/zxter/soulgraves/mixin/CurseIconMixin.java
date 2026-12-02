@@ -12,6 +12,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class CurseIconMixin {
     @Inject(method="getIcon", at=@At("HEAD"), cancellable=true)
     private void soulIcon(Entity entity, ItemStack stack, CallbackInfoReturnable<IconCoordinate> result) {
-        if (Curse.marked(stack)) result.setReturnValue(TextureRegistry.getTexture("soulgraves:item/soul_curse"));
+        if (Curse.isCurse(stack)) result.setReturnValue(TextureRegistry.getTexture("soulgraves:item/soul_curse"));
     }
 }

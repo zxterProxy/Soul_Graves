@@ -1,7 +1,7 @@
 {
-  "schemaVersion": 1, "id": "soulgraves", "version": "1.0.0", "name": "Проклятие души / Soul Graves",
-  "description": "Программисты, простите. Вы выучили эльфийский и творите магию кодом, а я навайбкодил мод. Зато я художник и СМОГ нарисовать целое надгробье. Цените это, уважайте инвалидов. / Forgive me, programmers. You learned Elvish to cast spells in code. I vibe-coded a mod, but I DID draw an entire gravestone. Give the artist some credit.",
-  "authors": ["zxterProxy"], "contact": {"homepage": "https://x.com/zxterProxy"},
+  "schemaVersion": 1, "id": "soulgraves", "version": "1.0.8", "name": "Soul Graves",
+  "description": "Forgive me, programmers. You learned Elvish to cast spells in code. I vibe-coded a mod, but I DID draw an entire gravestone. Give the artist some credit.",
+  "authors": ["zxterProxy"], "contact": {"homepage": "https://modrinth.com/mod/soul_graves"},
   "environment": "*", "entrypoints": {"main": ["dev.zxter.soulgraves.SoulGraves"]},
   "mixins": ["soulgraves.mixins.json"], "depends": {"fabricloader": ">=0.18.4-bta.11", "minecraft": "8.0.1", "java": ">=17"}
 }

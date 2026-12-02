@@ -1,0 +1,9 @@
+soulgraves.curse.name=Soul Curse
+soulgraves.curse.world=World:
+soulgraves.curse.seek=Seek your grave at
+soulgraves.grave.save=Could not save the change to this grave.
+soulgraves.grave.empty=This grave holds no items for you.
+soulgraves.grave.full=Make room and right-click again. Your items are safe here.
+soulgraves.grave.claim=Your soul is free. Your items have been returned.
+soulgraves.grave.error=Could not read or save this grave.
+soulgraves.curse.unbound=Replaces the lost curse of your latest grave.

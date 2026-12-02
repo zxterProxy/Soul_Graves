@@ -9,7 +9,7 @@ import net.minecraft.core.world.World;
 final class GraveNetwork implements IVehicleEntry<GraveEntity>, ITrackedEntry<GraveEntity> {
     public Class<GraveEntity> getAppliedClass() { return GraveEntity.class; }
     public int getTrackingDistance() { return 64; }
-    public int getMovementPacketDelay() { return 100; }
+    public int getMovementPacketDelay() { return 2; }
     public boolean sendMotionUpdates() { return false; }
     public void onEntityTracked(EntityTracker tracker, EntityTrackerEntry entry, GraveEntity grave) {}
     public PacketAddEntity getSpawnPacket(EntityTrackerEntry entry, GraveEntity grave) { return new PacketAddEntity(grave); }

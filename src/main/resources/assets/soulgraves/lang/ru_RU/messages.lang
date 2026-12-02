@@ -1,0 +1,9 @@
+soulgraves.curse.name=Проклятие души
+soulgraves.curse.world=Мир:
+soulgraves.curse.seek=Ступайте к надгробью:
+soulgraves.grave.save=Не удалось сохранить изменение могилы.
+soulgraves.grave.empty=Здесь нет твоих вещей.
+soulgraves.grave.full=Освободи место в инвентаре и нажми ПКМ ещё раз. Вещи ждут в могиле.
+soulgraves.grave.claim=Душа свободна. Вещи возвращены.
+soulgraves.grave.error=Не удалось прочитать или сохранить могилу.
+soulgraves.curse.unbound=Заменит потерянное проклятие вашей последней могилы.

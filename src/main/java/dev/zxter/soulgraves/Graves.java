@@ -2,6 +2,10 @@ package dev.zxter.soulgraves;
 
 import com.mojang.nbt.tags.*;
 import net.minecraft.core.entity.player.Player;
+import net.minecraft.core.block.*;
+import net.minecraft.core.world.pos.TilePos;
+import org.joml.primitives.AABBd;
+import org.joml.primitives.AABBdc;
 import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.world.World;
 import net.minecraft.core.world.chunk.Chunk;
@@ -14,6 +18,8 @@ public final class Graves {
     private static final Map<Path, GraveStore> stores = new HashMap<>();
     private static final Map<World, GraveStore> worlds = new WeakHashMap<>();
     private static final Map<World, Set<Long>> pending = new WeakHashMap<>();
+
+    private static final Map<World, Map<UUID, Double>> fallStarts = new WeakHashMap<>();
 
     private static GraveStore store(World world) throws IOException {
         GraveStore store = worlds.get(world);
@@ -44,6 +50,12 @@ public final class Graves {
             }
             store.death(Owner.of(player), site, items);
             for (int i = 0; i < player.inventory.getContainerSize(); i++) player.inventory.setItem(i, null);
+            double start = Math.min(player.world.getHeightBlocks() - 1, player.bb.minY);
+            for (int y = site.y(); y <= Math.floor(start); y++) {
+                if (crushable(player.world.getBlockType(new TilePos(site.x(), y, site.z()))))
+                    player.world.setBlockWithNotify(site.x(), y, site.z(), 0);
+            }
+            if (start > site.floorY()) fallStarts.computeIfAbsent(player.world, ignored -> new HashMap<>()).put(site.id(), start);
             queue(player.world, site.x() >> 4, site.z() >> 4);
             return true;
         } catch (IOException e) {
@@ -55,18 +67,34 @@ public final class Graves {
     private static Site chooseSite(Player p, GraveStore store) throws IOException {
         World w = p.world;
         int x = (int)Math.floor(p.x), z = (int)Math.floor(p.z);
-        int height = w.getHeightBlocks();
-        int y = Math.max(0, Math.min(height - 1, (int)Math.floor(p.bb.minY)));
-        // Search above and below the death spot; separate successive graves in the same column.
-        for (int d = 0; d < height; d++) {
-            for (int candidate : new int[]{y + d, y - d}) {
-                if (candidate < 0 || candidate >= height || !w.isAirBlock(x, candidate, z)) continue;
-                boolean occupied = store.inChunk(w.dimension.id, x >> 4, z >> 4).stream()
-                        .anyMatch(s -> s.x() == x && s.y() == candidate && s.z() == z);
-                if (!occupied) return new Site(UUID.randomUUID(), w.dimension.id, x, candidate, z);
+        int top = w.getHeightBlocks() - 1;
+        int start = Math.max(0, Math.min(top, (int)Math.floor(p.bb.minY)));
+        var column = new AABBd(x + 0.125, -1, z + 0.125, x + 0.875, top + 2, z + 0.875);
+        List<AABBdc> boxes = new ArrayList<>();
+        double floor = 0;
+        for (int y = start; y >= 0; y--) {
+            var pos = new TilePos(x, y, z);
+            var block = w.getBlockType(pos);
+            if (block == Blocks.AIR || crushable(block)) continue;
+            block.getCollisionAABBs(w, pos, column, boxes);
+            if (!boxes.isEmpty()) {
+                for (var box : boxes) floor = Math.max(floor, box.maxY());
+                break;
             }
         }
-        throw new IOException("No free grave position");
+        // Keep separate markers reachable when several players die in the same column.
+        var sites = store.inChunk(w.dimension.id, x >> 4, z >> 4);
+        for (var other : sites.stream().filter(s -> s.x() == x && s.z() == z)
+                .sorted(Comparator.comparingDouble(Site::floorY)).toList()) {
+            if (other.floorY() <= Math.max(start, floor) && other.floorY() + 1 > floor)
+                floor = other.floorY() + 1;
+        }
+        return new Site(UUID.randomUUID(), w.dimension.id, x, floor, z);
+    }
+
+    private static boolean crushable(Block<?> block) {
+        return block == Blocks.TALLGRASS || block == Blocks.TALLGRASS_FERN
+                || block.getLogic() instanceof BlockLogicFlowerStackable;
     }
 
     public static void playerTick(Player player) {
@@ -98,7 +126,7 @@ public final class Graves {
             for (var item : drops) world.dropItem(marker.x, marker.y + 0.25, marker.z, item, 0.1);
         } catch (IOException e) {
             System.err.println("[Soul Graves] Could not break grave: " + e);
-            player.sendMessage("Не удалось сохранить изменение могилы.");
+            player.sendMessageTranslated("soulgraves.grave.save");
         }
     }
 
@@ -108,7 +136,7 @@ public final class Graves {
             var store = store(player.world);
             var record = store.get(Owner.of(player));
             if (record == null || !grave.equals(record.active())) {
-                player.sendStatusMessage("Здесь нет твоих вещей.");
+                player.sendStatusMessageTranslated("soulgraves.grave.empty");
                 return false;
             }
             var inv = player.inventory;
@@ -130,7 +158,7 @@ public final class Graves {
                 int slot = 0;
                 while (slot < inv.mainInventory.length && plan[slot] != null) slot++;
                 if (slot == inv.mainInventory.length) {
-                    player.sendMessage("Освободи место в инвентаре и нажми ПКМ ещё раз. Вещи ждут в могиле.");
+                    player.sendMessageTranslated("soulgraves.grave.full");
                     return false;
                 }
                 plan[slot] = item;
@@ -138,11 +166,11 @@ public final class Graves {
             store.clear(Owner.of(player), grave);
             for (int i = 0; i < plan.length; ++i) if (plan[i] != inv.getItem(i)) inv.setItem(i, plan[i]);
             inv.setChanged();
-            player.sendStatusMessage("Душа свободна. Вещи возвращены.");
+            player.sendStatusMessageTranslated("soulgraves.grave.claim");
             return true;
         } catch (IOException e) {
             System.err.println("[Soul Graves] Claim failed: " + e);
-            player.sendMessage("Не удалось прочитать или сохранить могилу.");
+            player.sendMessageTranslated("soulgraves.grave.error");
             return false;
         }
     }
@@ -164,10 +192,14 @@ public final class Graves {
                     if (!w.isChunkLoaded(x, z)) break;
                     double cx = site.x() + 0.5, cz = site.z() + 0.5;
                     List<GraveEntity> nearby = new ArrayList<>();
-                    w.getChunkFromChunkCoords(x, z).getEntitiesWithinRadius(GraveEntity.class, cx, site.y(), cz, 1.5, nearby);
+                    double mid = w.getHeightBlocks() * 0.5;
+                    w.getChunkFromChunkCoords(x, z).getEntitiesWithinRadius(GraveEntity.class, cx, mid, cz, mid + 3, nearby);
                     boolean present = nearby.stream().anyMatch(entity -> site.id().equals(entity.graveId) && !entity.removed);
                     if (present) continue;
-                    var marker = new GraveEntity(w, cx, site.y(), cz);
+                    var starts = fallStarts.get(w);
+                    Double start = starts == null ? null : starts.remove(site.id());
+                    var marker = new GraveEntity(w, cx, start == null ? site.floorY() : start, cz);
+                    marker.landingY = site.floorY();
                     marker.graveId = site.id();
                     w.entityJoinedWorld(marker);
                 }
